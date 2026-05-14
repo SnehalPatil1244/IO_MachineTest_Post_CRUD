@@ -1,0 +1,38 @@
+<mat-card>
+    <header class="bg-primary text-white p-4 mb-3 text-center">
+
+        <h3 class="m-0">{{isInEditMode ? 'Update Post' : 'Add Post'}}</h3>
+    </header>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input #title type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="content">Content</label>
+                    <textarea #body rows="5" class="form-control"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="completed">Completed</label>
+                    <select #completed class="form-control">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button (click)="onAddPost()" *ngIf="!isInEditMode" mat-raised-button color="primary"
+                        class="btn-block">Add
+                        Post</button>
+                    <button (click)="onpostUpdate()" *ngIf="isInEditMode" mat-raised-button color="warn"
+                        class="btn-block">Update
+                        Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</mat-card>

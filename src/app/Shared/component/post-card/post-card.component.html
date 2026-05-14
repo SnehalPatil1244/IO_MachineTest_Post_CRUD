@@ -1,0 +1,28 @@
+<div class="row" *ngIf="PostData.length > 0">
+    <div class="col-md-4 mt-5" *ngFor="let post of PostData; let i = index; trackBy : trackfun">
+        <div class="post h-100">
+            <mat-card class="h-100">
+                <div class="card-header">
+                    <h4>{{post.title}}</h4>
+                </div>
+                <div class="card-body">
+                    <p>{{post.body}}
+                    </p>
+                    <strong class="badge text-white p-3" [ngClass]="{
+                                    'bg-success' : post.completed,
+                                    'bg-danger' : !post.completed
+                                }">{{post.completed ? 'Yes' : 'No'}}</strong>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button (click)="onEdit(post)" mat-mini-fab color="primary"
+                        class="btn-sm"><mat-icon>edit</mat-icon></button>
+                    <button  (click)="onRemove(post.id)" mat-mini-fab color="warn"
+                        class="btn-sm"><mat-icon>delete</mat-icon></button>
+                </div>
+            </mat-card>
+        </div>
+         <!-- <ng-template #nopostdata>
+        <p>no data found !!!</p>
+    </ng-template>
+    </div>
+    -->
